@@ -5,8 +5,12 @@ from sqlalchemy import create_engine, Column, Integer, String, Boolean, DateTime
 from sqlalchemy.orm import DeclarativeBase, Session
 from pydantic import BaseModel
 from datetime import datetime, timezone
+from dotenv import load_dotenv
+import os
 
-DATABASE_URL = "postgresql://taskuser:password@localhost/taskdb"
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL)
 
